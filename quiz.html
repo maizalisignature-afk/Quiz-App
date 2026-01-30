@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Quiz App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .quiz-box {
+            width: 400px;
+            background: white;
+            padding: 20px;
+            margin: 100px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .option {
+            margin: 8px 0;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2 id="question">Question here</h2>
+
+    <div class="option">
+        <input type="radio" name="option" id="opt1">
+        <label for="opt1" id="label1"></label>
+    </div>
+
+    <div class="option">
+        <input type="radio" name="option" id="opt2">
+        <label for="opt2" id="label2"></label>
+    </div>
+
+    <div class="option">
+        <input type="radio" name="option" id="opt3">
+        <label for="opt3" id="label3"></label>
+    </div>
+
+    <div class="option">
+        <input type="radio" name="option" id="opt4">
+        <label for="opt4" id="label4"></label>
+    </div>
+
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    const quiz = [
+        {
+            q: "What is the capital of Pakistan?",
+            options: ["Karachi", "Lahore", "Islamabad", "Peshawar"],
+            answer: 2
+        },
+        {
+            q: "Who is known as the Father of Computer?",
+            options: ["Bill Gates", "Charles Babbage", "Steve Jobs", "Alan Turing"],
+            answer: 1
+        },
+        {
+            q: "Which planet is known as the Red Planet?",
+            options: ["Earth", "Mars", "Jupiter", "Venus"],
+            answer: 1
+        },
+        {
+            q: "How many continents are there?",
+            options: ["5", "6", "7", "8"],
+            answer: 2
+        },
+        {
+            q: "What is the national language of Pakistan?",
+            options: ["Punjabi", "Sindhi", "English", "Urdu"],
+            answer: 3
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        document.getElementById("question").innerText = quiz[index].q;
+        document.getElementById("label1").innerText = quiz[index].options[0];
+        document.getElementById("label2").innerText = quiz[index].options[1];
+        document.getElementById("label3").innerText = quiz[index].options[2];
+        document.getElementById("label4").innerText = quiz[index].options[3];
+
+        document.querySelectorAll('input[name="option"]').forEach(o => o.checked = false);
+    }
+
+    function nextQuestion() {
+        let selected = document.querySelector('input[name="option"]:checked');
+
+        if (selected) {
+            let answerIndex = Array.from(document.querySelectorAll('input')).indexOf(selected);
+            if (answerIndex === quiz[index].answer) {
+                score++;
+            }
+
+            index++;
+
+            if (index < quiz.length) {
+                loadQuestion();
+            } else {
+                document.querySelector(".quiz-box").innerHTML =
+                    "<h2>Quiz Finished</h2><p>Your Score: " + score + " / " + quiz.length + "</p>";
+            }
+        } else {
+            alert("Please select an option!");
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
